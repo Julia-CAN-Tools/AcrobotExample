@@ -1,0 +1,25 @@
+name = "AcrobotMIL"
+uuid = "3b343668-271b-4c29-b799-d2dd4ea70c45"
+version = "0.1.0"
+authors = ["A-C1 <aditya2192@gmail.com>"]
+
+[deps]
+AcrobotPlant = "a1b2c3d4-5678-9abc-def0-123456789abc"
+GLMakie = "e9467ef8-e4e7-5192-8a1a-b1aee30e663a"
+SysId = "b2c3d4e5-6789-abcd-ef01-23456789abcd"
+
+[sources]
+AcrobotPlant = {path = "../AcrobotPlant.jl"}
+SysId = {path = "../SysId.jl"}
+
+[compat]
+AcrobotPlant = "0.1"
+GLMakie = "0.13"
+SysId = "0.1"
+julia = "1.12"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]

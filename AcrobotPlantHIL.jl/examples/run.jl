@@ -1,0 +1,3 @@
+using AcrobotPlantHIL
+
+run!()
