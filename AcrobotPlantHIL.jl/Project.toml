@@ -12,9 +12,9 @@ SystemSimulator = "c7bcbf84-9101-467e-8fba-73742d6023ba"
 
 [sources]
 AcrobotPlant = {path = "../AcrobotPlant.jl"}
-CANInterface = {path = "../../SRTCore/CANInterface.jl"}
-CANUtils = {path = "../../SRTCore/CANUtils.jl"}
-J1939Parser = {path = "../../SRTCore/J1939Parser.jl"}
+CANInterface = {path = "../../SRTCore/IO/CAN/Drivers/CANInterface.jl"}
+CANUtils = {path = "../../SRTCore/IO/CAN/Protocols/CANUtils.jl"}
+J1939Parser = {path = "../../SRTCore/IO/CAN/Protocols/J1939Parser.jl"}
 SystemSimulator = {path = "../../SRTCore/SystemSimulator.jl"}
 
 [compat]

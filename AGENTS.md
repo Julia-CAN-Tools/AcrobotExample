@@ -19,7 +19,7 @@ The dependency direction is:
 AcrobotPlant + SysId <- AcrobotMIL
 SRTCore/SystemSimulator + AcrobotPlant <- AcrobotPlantHIL
 SRTCore/SystemSimulator + SysId <- SysIdHIL
-SRTCore/SRTBonito connects to HIL monitor sockets
+SRTCore/UI/SRTBonito connects to HIL monitor sockets
 ```
 
 `AcrobotPlant.jl` and `SysId.jl` must stay small and framework-independent.
