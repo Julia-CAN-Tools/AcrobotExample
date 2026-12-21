@@ -16,6 +16,18 @@ Base.@kwdef struct SysIdHILConfig
     watchdog_timeout::Float64 = 0.05
 end
 
+function _monitor_config(config::SysIdHILConfig)
+    config.monitor || return nothing
+    return SS.MonitorConfig(config.monitor_host, config.parameter_port, config.stream_port;
+        batch_size=10,
+        metadata=Dict(
+            "elapsed" => (unit="s",),
+            "duration" => (unit="s",),
+            "torque_limit" => (unit="N·m", max=200.0),
+        ),
+    )
+end
+
 function build_runtime(config::SysIdHILConfig=SysIdHILConfig())
     mkpath(dirname(config.logfile))
     state_io = SS.CanIO(
@@ -28,11 +40,7 @@ function build_runtime(config::SysIdHILConfig=SysIdHILConfig())
         typeof(TORQUE_CMD_MESSAGES[1])[],
         deepcopy(TORQUE_CMD_MESSAGES),
     )
-    monitor = config.monitor ? SS.MonitorConfig(
-        config.monitor_host,
-        config.parameter_port,
-        config.stream_port,
-    ) : nothing
+    monitor = _monitor_config(config)
     runtime = SS.SystemRuntime(
         SS.SystemConfig(
             config.dt_ms,

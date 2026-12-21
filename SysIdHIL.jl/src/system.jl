@@ -217,6 +217,15 @@ function _signal_from_slots(params, slots::SignalParamSlots)
     return nothing
 end
 
+function SS.valid_monitor_parameters(system::SysIdSystem, params)
+    limit = params[system.slots.torque_limit]
+    0.0 < limit <= 200.0 || return false
+    for slots in system.signal_slots
+        _valid_signal_parameters(params, slots) || return false
+    end
+    return true
+end
+
 function SS.parameters_updated!(system::SysIdSystem, params)
     slots = system.slots
     limit = params[slots.torque_limit]

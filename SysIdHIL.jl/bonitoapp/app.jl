@@ -40,21 +40,6 @@ const SIGNAL_DEFAULT_OVERRIDES = Dict(
     ),
 )
 
-function sysid_param_builder(widget_values::Dict{String,Float64})
-    params = Dict{String,Float64}()
-    for prefix in SIGNAL_PREFIXES
-        params["$(prefix)_type"] =
-            get(widget_values, "$(prefix)_type", 0.0)
-        for (suffix, _...) in SIGNAL_SLIDER_DEFS
-            key = "$(prefix)_$(suffix)"
-            params[key] = get(widget_values, key, 0.0)
-        end
-    end
-    params["duration"] = get(widget_values, "duration", 30.0)
-    params["torque_limit"] = get(widget_values, "torque_limit", 200.0)
-    return params
-end
-
 params = ParamDef[]
 for prefix in SIGNAL_PREFIXES
     defaults = get(SIGNAL_DEFAULT_OVERRIDES, prefix, Dict{String,Any}())
@@ -102,7 +87,6 @@ config = AppConfig(
     port = 8060,
     stream_port = 9201,
     param_port = 9200,
-    param_builder = sysid_param_builder,
     params = params,
     plots = [
         PlotDef(graph_id="graph-excitation", title="Excitation Signals", traces=[

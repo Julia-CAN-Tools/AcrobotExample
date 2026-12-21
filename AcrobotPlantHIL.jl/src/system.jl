@@ -154,6 +154,18 @@ function _validated_parameters(system::AcrobotPlantSystem, params)
     )
 end
 
+function SS.valid_monitor_parameters(system::AcrobotPlantSystem, params)
+    try
+        _validated_parameters(system, params)
+    catch err
+        err isa ArgumentError || rethrow()
+        return false
+    end
+    n = params[system.slots.n_substeps]
+    isinteger(n) && 1 <= n < Float64(typemax(Int)) || return false
+    return true
+end
+
 function SS.parameters_updated!(system::AcrobotPlantSystem, params)
     slots = system.slots
     try

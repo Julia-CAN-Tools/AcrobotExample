@@ -15,6 +15,18 @@ Base.@kwdef struct PlantHILConfig
     stream_port::Int = 9101
 end
 
+function _monitor_config(config::PlantHILConfig)
+    config.monitor || return nothing
+    return SS.MonitorConfig(config.monitor_host, config.parameter_port, config.stream_port;
+        batch_size=1,
+        metadata=Dict(
+            "elapsed" => (unit="s",),
+            "duration" => (unit="s",),
+            "n_substeps" => (min=1.0,),
+        ),
+    )
+end
+
 function build_runtime(config::PlantHILConfig=PlantHILConfig())
     mkpath(dirname(config.logfile))
     rx_io = SS.CanIO(
@@ -27,11 +39,7 @@ function build_runtime(config::PlantHILConfig=PlantHILConfig())
         typeof(STATE_OUTPUT_MESSAGES[1])[],
         deepcopy(STATE_OUTPUT_MESSAGES),
     )
-    monitor = config.monitor ? SS.MonitorConfig(
-        config.monitor_host,
-        config.parameter_port,
-        config.stream_port,
-    ) : nothing
+    monitor = _monitor_config(config)
     runtime = SS.SystemRuntime(
         SS.SystemConfig(
             config.dt_ms,

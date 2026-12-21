@@ -54,7 +54,9 @@ test_logfile() = joinpath(
     @test runtime.outputs["can_state.Theta2"] ≈ direct.u.theta2 atol=1e-10
     @test all(isfinite, runtime.outputs.values)
 
+    @test SS.valid_monitor_parameters(runtime.system, runtime.params)
     runtime.params["m1"] = -1.0
+    @test !SS.valid_monitor_parameters(runtime.system, runtime.params)
     SS.parameters_updated!(runtime.system, runtime.params)
     @test runtime.params["m1"] == 1.0
     @test runtime.params["parameter_fault"] == 1.0
@@ -68,4 +70,13 @@ test_logfile() = joinpath(
     @test @allocated(hil_step!(runtime, 0.01)) == 0
     close(runtime.logger.filehandle)
     rm(logfile; force=true)
+end
+
+@testset "TCP monitor configuration" begin
+    cfg = AcrobotPlantHIL.PlantHILConfig()
+    monitor = AcrobotPlantHIL._monitor_config(cfg)
+    @test cfg.dt_ms == 10
+    @test (monitor.in_port, monitor.out_port) == (9100, 9101)
+    @test monitor.batch_size == 1
+    @test AcrobotPlantHIL._monitor_config(AcrobotPlantHIL.PlantHILConfig(monitor=false)) === nothing
 end

@@ -63,7 +63,11 @@ end
     @test runtime.outputs["cmd.Tau1"] == 0.0
     @test runtime.outputs["cmd.Tau2"] == 0.0
 
+    @test SS.valid_monitor_parameters(runtime.system, runtime.params)
+    runtime.params["torque_limit"] = 201.0
+    @test !SS.valid_monitor_parameters(runtime.system, runtime.params)
     runtime.params["torque_limit"] = Inf
+    @test !SS.valid_monitor_parameters(runtime.system, runtime.params)
     SS.parameters_updated!(runtime.system, runtime.params)
     @test runtime.params["parameter_fault"] == 1.0
     runtime.io_states[1].input_seq[] += UInt64(2)
@@ -76,4 +80,13 @@ end
 
     close(runtime.logger.filehandle)
     rm(logfile; force=true)
+end
+
+@testset "TCP monitor configuration" begin
+    cfg = SysIdHIL.SysIdHILConfig()
+    monitor = SysIdHIL._monitor_config(cfg)
+    @test cfg.dt_ms == 10
+    @test (monitor.in_port, monitor.out_port) == (9200, 9201)
+    @test monitor.batch_size == 10
+    @test SysIdHIL._monitor_config(SysIdHIL.SysIdHILConfig(monitor=false)) === nothing
 end
