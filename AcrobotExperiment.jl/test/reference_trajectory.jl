@@ -1,3 +1,5 @@
+# Independent direct-integration oracle for trajectory regression tests.
+# Kept in tests only; production simulation uses the signal-bus runtime.
 Base.@kwdef struct MILConfig
     duration::Float64 = 30.0
     dt::Float64 = 0.001
