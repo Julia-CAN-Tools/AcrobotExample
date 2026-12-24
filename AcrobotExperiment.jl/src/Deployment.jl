@@ -16,12 +16,8 @@ function build_model(bus,role; dt=0.01, can_dt=0.01, torque_limit=200.,
     output,input = role_groups(role)
     dt == can_dt || throw(ArgumentError("deployment timestep must match can_dt"))
     0 < torque_limit <= 200 || throw(ArgumentError("torque limit"))
-    if role == :plant
-        model = Plant(AS.init_integrator(state=initial_state,parameters=parameters,dt=dt))
-        target = :plant
-    else
-        model = Exciter(SI.Excitation(;tau1_signal,tau2_signal,torque_limit),0.)
-        target = :excitation
-    end
+    settings = (;initial_state,parameters,dt,tau1_signal,tau2_signal,torque_limit)
+    model = role == :plant ? make_plant(settings) : make_controller(settings)
+    target = only(g.owner for g in REGISTRY.groups if g.name == output)
     SimulationRuntime(model,bus,target,(input,),output,dt;max_age_ns=50_000_000)
 end
