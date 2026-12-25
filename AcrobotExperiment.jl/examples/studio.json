@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "acrobot",
+  "title": "Acrobot",
+  "units": {
+    "theta1": "rad",
+    "theta2": "rad"
+  },
+  "panels": [
+    {
+      "id": "a",
+      "kind": "metric",
+      "title": "Shoulder",
+      "signals": [
+        "theta1"
+      ],
+      "options": {}
+    },
+    {
+      "id": "b",
+      "kind": "metric",
+      "title": "Second link",
+      "signals": [
+        "theta2"
+      ],
+      "options": {}
+    },
+    {
+      "id": "arm",
+      "kind": "scene",
+      "title": "Link motion",
+      "signals": [
+        "theta1",
+        "theta2"
+      ],
+      "options": {
+        "model": "links",
+        "lengths": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "angles",
+      "kind": "series",
+      "title": "Absolute angles",
+      "signals": [
+        "theta1",
+        "theta2"
+      ],
+      "options": {}
+    }
+  ],
+  "endpoint": "main",
+  "limit": 12500,
+  "writable": false
+}
